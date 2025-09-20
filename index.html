@@ -1,297 +1,363 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dristi Mobile Pasal - Gift Spinner</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      text-align: center;
-      min-height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    .container {
-      background-color: rgba(255, 255, 255, 0.9);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-      max-width: 500px;
-      width: 100%;
-    }
-    h1 {
-      color: #ff5722;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-      font-size: 2.2rem;
-    }
-    .shop-name {
-      font-size: 1.5rem;
-      color: #333;
-      margin-bottom: 25px;
-      font-weight: bold;
-    }
-    .wheel-container {
-      position: relative;
-      margin: 0 auto;
-      width: 400px;
-      height: 400px;
-      max-width: 100%;
-    }
-    #wheelCanvas {
-      border: 8px solid #333;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    }
-    #spinBtn {
-      margin-top: 25px;
-      padding: 15px 40px;
-      font-size: 18px;
-      font-weight: bold;
-      background: #ff5722;
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 5px 15px rgba(230, 74, 25, 0.4);
-    }
-    #spinBtn:hover {
-      background: #e64a19;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(230, 74, 25, 0.6);
-    }
-    #spinBtn:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-    #result {
-      margin-top: 25px;
-      font-size: 24px;
-      font-weight: bold;
-      color: #ff5722;
-      min-height: 40px;
-      padding: 10px;
-      border-radius: 10px;
-      background: rgba(255, 87, 34, 0.1);
-      transition: all 0.5s ease;
-    }
-    .pointer {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 40px;
-      background: #333;
-      clip-path: polygon(50% 100%, 0 0, 100% 0);
-      z-index: 10;
-    }
-    @media (max-width: 500px) {
-      .wheel-container, #wheelCanvas {
-        width: 300px;
-        height: 300px;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dristi Mobile Pasal - Gift Spinner</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .container {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        max-width: 500px;
+        width: 100%;
       }
       h1 {
-        font-size: 1.8rem;
+        color: #ff5722;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        font-size: 2.2rem;
       }
       .shop-name {
-        font-size: 1.2rem;
+        font-size: 1.5rem;
+        color: #333;
+        margin-bottom: 25px;
+        font-weight: bold;
+      }
+      .wheel-container {
+        position: relative;
+        margin: 0 auto;
+        width: 400px;
+        height: 400px;
+        max-width: 100%;
+      }
+      #wheelCanvas {
+        border: 8px solid #333;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
       }
       #spinBtn {
-        padding: 12px 30px;
-        font-size: 16px;
+        margin-top: 25px;
+        padding: 15px 40px;
+        font-size: 18px;
+        font-weight: bold;
+        background: #ff5722;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(230, 74, 25, 0.4);
+      }
+      #spinBtn:hover {
+        background: #e64a19;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(230, 74, 25, 0.6);
+      }
+      #spinBtn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
       }
       #result {
-        font-size: 20px;
+        margin-top: 25px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #ff5722;
+        min-height: 40px;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255, 87, 34, 0.1);
+        transition: all 0.5s ease;
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>🎁 Spin the Gift Wheel 🎁</h1>
-    <div class="shop-name">Dristi Mobile Pasal Chatra</div>
-    <div class="wheel-container">
-      <div class="pointer"></div>
-      <canvas id="wheelCanvas" width="400" height="400"></canvas>
+      .pointer {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: #333;
+        clip-path: polygon(50% 100%, 0 0, 100% 0);
+        z-index: 10;
+      }
+      @media (max-width: 500px) {
+        .wheel-container,
+        #wheelCanvas {
+          width: 300px;
+          height: 300px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        .shop-name {
+          font-size: 1.2rem;
+        }
+        #spinBtn {
+          padding: 12px 30px;
+          font-size: 16px;
+        }
+        #result {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎁 Spin the Gift Wheel 🎁</h1>
+      <div class="shop-name">Dristi Mobile Pasal Chatra</div>
+      <div class="wheel-container">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="400" height="400"></canvas>
+      </div>
+      <button id="spinBtn">SPIN</button>
+      <div id="result"></div>
     </div>
-    <button id="spinBtn">SPIN</button>
-    <div id="result"></div>
-  </div>
 
-  <!-- Confetti JS (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Confetti JS (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+      const wheelCanvas = document.getElementById('wheelCanvas');
+      const ctx = wheelCanvas.getContext('2d');
+      const spinBtn = document.getElementById('spinBtn');
+      const resultDiv = document.getElementById('result');
 
-  <script>
-    const wheelCanvas = document.getElementById("wheelCanvas");
-    const ctx = wheelCanvas.getContext("2d");
-    const spinBtn = document.getElementById("spinBtn");
-    const resultDiv = document.getElementById("result");
+      const gifts = [
+        'Smart Watch',
+        'Bluetooth Speaker',
+        'EarBuds',
+        'Watch',
+        'Earphone',
+        'Rechargable Torch',
+        'Multiboard',
+      ];
 
-    // Gifts (Fixed the missing commas)
-    const gifts = [
-      "Smart Watch",
-      "Bluetooth Speaker",
-      "EarBuds",
-      "Watch",
-      "Earphone",
-      "Rechargable Torch",
-      "Multiboard"
-    ];
+      // Map gift names to image URLs (use your actual image URLs here)
+      const giftImages = {
+        'Smart Watch': 'https://via.placeholder.com/150?text=Smart+Watch',
+        'Bluetooth Speaker': 'https://via.placeholder.com/150?text=Speaker',
+        EarBuds: 'https://via.placeholder.com/150?text=EarBuds',
+        Watch: 'https://via.placeholder.com/150?text=Watch',
+        Earphone: 'https://via.placeholder.com/150?text=Earphone',
+        'Rechargable Torch': 'https://via.placeholder.com/150?text=Torch',
+        Multiboard: 'https://via.placeholder.com/150?text=Multiboard',
+      };
 
-    // Colors for the wheel segments
-    const colors = [
-      "#FF9A8B", "#FFC8A2", "#FFD6A5", "#FDFFB6", 
-      "#CAFFBF", "#9BF6FF", "#A0C4FF", "#BDB2FF"
-    ];
+      const colors = [
+        '#FF9A8B',
+        '#FFC8A2',
+        '#FFD6A5',
+        '#FDFFB6',
+        '#CAFFBF',
+        '#9BF6FF',
+        '#A0C4FF',
+        '#BDB2FF',
+      ];
 
-    let startAngle = 0;
-    let arc = (2 * Math.PI) / gifts.length;
-    let spinAngle = 0;
-    let spinTime = 0;
-    let spinTimeTotal = 0;
-    let isSpinning = false;
+      let startAngle = 0;
+      let arc = (2 * Math.PI) / gifts.length;
+      let spinAngle = 0;
+      let spinTime = 0;
+      let spinTimeTotal = 0;
+      let isSpinning = false;
+      let spinCount = 0;
+      let selectedIndex = 0;
 
-    function drawWheel() {
-      const outsideRadius = wheelCanvas.width / 2 - 10;
-      const textRadius = outsideRadius - 40;
-      const insideRadius = 60;
+      function drawWheel() {
+        const outsideRadius = wheelCanvas.width / 2 - 10;
+        const textRadius = outsideRadius - 40;
+        const insideRadius = 60;
 
-      ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+        ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
 
-      for (let i = 0; i < gifts.length; i++) {
-        const angle = startAngle + i * arc;
-        
-        // Draw segment
-        ctx.fillStyle = colors[i % colors.length];
+        for (let i = 0; i < gifts.length; i++) {
+          const angle = startAngle + i * arc;
+
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.beginPath();
+          ctx.moveTo(wheelCanvas.width / 2, wheelCanvas.height / 2);
+          ctx.arc(
+            wheelCanvas.width / 2,
+            wheelCanvas.height / 2,
+            outsideRadius,
+            angle,
+            angle + arc,
+            false
+          );
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#333';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.fillStyle = '#333';
+          ctx.font = 'bold 14px Arial';
+          ctx.translate(
+            wheelCanvas.width / 2 + Math.cos(angle + arc / 2) * textRadius,
+            wheelCanvas.height / 2 + Math.sin(angle + arc / 2) * textRadius
+          );
+          ctx.rotate(angle + arc / 2 + Math.PI / 2);
+          ctx.fillText(gifts[i], -ctx.measureText(gifts[i]).width / 2, 0);
+          ctx.restore();
+        }
+
         ctx.beginPath();
-        ctx.moveTo(wheelCanvas.width/2, wheelCanvas.height/2);
-        ctx.arc(wheelCanvas.width/2, wheelCanvas.height/2, outsideRadius, angle, angle + arc, false);
-        ctx.closePath();
+        ctx.arc(
+          wheelCanvas.width / 2,
+          wheelCanvas.height / 2,
+          insideRadius,
+          0,
+          2 * Math.PI,
+          false
+        );
+        ctx.fillStyle = '#fff';
         ctx.fill();
-        
-        // Draw segment border
-        ctx.strokeStyle = "#333";
+        ctx.strokeStyle = '#333';
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Draw text
-        ctx.save();
-        ctx.fillStyle = "#333";
-        ctx.font = "bold 14px Arial";
-        ctx.translate(
-          wheelCanvas.width/2 + Math.cos(angle + arc/2) * textRadius,
-          wheelCanvas.height/2 + Math.sin(angle + arc/2) * textRadius
+        ctx.fillStyle = '#ff5722';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText(
+          'Dristi Mobile',
+          wheelCanvas.width / 2 - ctx.measureText('Dristi Mobile').width / 2,
+          wheelCanvas.height / 2 - 5
         );
-        ctx.rotate(angle + arc/2 + Math.PI/2);
-        ctx.fillText(gifts[i], -ctx.measureText(gifts[i]).width/2, 0);
-        ctx.restore();
+        ctx.fillText(
+          'Pasal Chatra',
+          wheelCanvas.width / 2 - ctx.measureText('Pasal Chatra').width / 2,
+          wheelCanvas.height / 2 + 15
+        );
       }
 
-      // Center Circle
-      ctx.beginPath();
-      ctx.arc(wheelCanvas.width/2, wheelCanvas.height/2, insideRadius, 0, 2 * Math.PI, false);
-      ctx.fillStyle = "#fff";
-      ctx.fill();
-      ctx.strokeStyle = "#333";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = "#ff5722";
-      ctx.font = "bold 16px Arial";
-      ctx.fillText("Dristi Mobile", wheelCanvas.width/2 - ctx.measureText("Dristi Mobile").width/2, wheelCanvas.height/2 - 5);
-      ctx.fillText("Pasal Chatra", wheelCanvas.width/2 - ctx.measureText("Pasal Chatra").width/2, wheelCanvas.height/2 + 15);
-    }
-
-    function rotateWheel() {
-      spinTime += 30;
-      if (spinTime >= spinTimeTotal) {
-        stopRotateWheel();
-        return;
+      function rotateWheel() {
+        spinTime += 30;
+        if (spinTime >= spinTimeTotal) {
+          stopRotateWheel();
+          return;
+        }
+        const spinAngleIncrement =
+          spinAngle * Math.pow((spinTimeTotal - spinTime) / spinTimeTotal, 2);
+        startAngle += (spinAngleIncrement * Math.PI) / 180;
+        drawWheel();
+        requestAnimationFrame(rotateWheel);
       }
-      const spinAngleIncrement = spinAngle * Math.pow((spinTimeTotal - spinTime) / spinTimeTotal, 2);
-      startAngle += (spinAngleIncrement * Math.PI) / 180;
-      drawWheel();
-      requestAnimationFrame(rotateWheel);
-    }
 
-    function stopRotateWheel() {
-      isSpinning = false;
-      spinBtn.disabled = false;
-      
-      const degrees = (startAngle * 180) / Math.PI + 90;
-      const arcd = (arc * 180) / Math.PI;
-      const index = Math.floor((360 - (degrees % 360)) / arcd) % gifts.length;
+      function stopRotateWheel() {
+        isSpinning = false;
+        spinBtn.disabled = false;
 
-      resultDiv.innerHTML = `🎉 Congratulations! You won: <b>${gifts[index]}</b> 🎉`;
-      resultDiv.style.animation = "none";
-      setTimeout(() => {
-        resultDiv.style.animation = "pulse 0.5s ease";
-      }, 10);
+        const degrees = (startAngle * 180) / Math.PI + 90;
+        const arcd = (arc * 180) / Math.PI;
+        const index = Math.floor((360 - (degrees % 360)) / arcd) % gifts.length;
+        const selectedGift = gifts[index];
 
-      // Confetti Effect
-      confetti({
-        particleCount: 150,
-        spread: 70,
-        origin: { y: 0.6 }
+        // Show text + image
+        resultDiv.innerHTML = `
+      🎉 Congratulations! You won: <b>${selectedGift}</b> 🎉
+    `;
+
+        resultDiv.style.animation = 'none';
+        setTimeout(() => {
+          resultDiv.style.animation = 'pulse 0.5s ease';
+        }, 10);
+
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        setTimeout(() => {
+          confetti({
+            particleCount: 100,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+          });
+          confetti({
+            particleCount: 100,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+          });
+        }, 300);
+      }
+
+      function chooseGiftIndex() {
+        const special = ['Earphone', 'Rechargable Torch', 'Multiboard'];
+        const weights = [];
+
+        if (spinCount < 10) {
+          gifts.forEach((gift) => {
+            if (special.includes(gift)) {
+              weights.push(0.8 / special.length);
+            } else {
+              weights.push(0.2 / (gifts.length - special.length));
+            }
+          });
+        } else {
+          gifts.forEach((gift) => {
+            if (special.includes(gift)) {
+              weights.push(0.5 / special.length);
+            } else {
+              weights.push(0.5 / (gifts.length - special.length));
+            }
+          });
+        }
+
+        const r = Math.random();
+        let cumulative = 0;
+        for (let i = 0; i < gifts.length; i++) {
+          cumulative += weights[i];
+          if (r <= cumulative) return i;
+        }
+        return gifts.length - 1;
+      }
+
+      spinBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+
+        spinCount++;
+        selectedIndex = chooseGiftIndex();
+
+        isSpinning = true;
+        spinBtn.disabled = true;
+        resultDiv.innerHTML = '';
+
+        spinAngle = Math.floor(Math.random() * 10) + 10;
+        spinTime = 0;
+        spinTimeTotal = Math.floor(Math.random() * 3000) + 4000;
+        rotateWheel();
       });
-      
-      // Additional confetti after a delay
-      setTimeout(() => {
-        confetti({
-          particleCount: 100,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 }
-        });
-        confetti({
-          particleCount: 100,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 }
-        });
-      }, 300);
-    }
 
-    spinBtn.addEventListener("click", () => {
-      if (isSpinning) return;
-      
-      isSpinning = true;
-      spinBtn.disabled = true;
-      resultDiv.innerHTML = "";
-      
-      spinAngle = Math.floor(Math.random() * 10) + 10; // spin power
-      spinTime = 0;
-      spinTimeTotal = Math.floor(Math.random() * 3000) + 4000;
-      rotateWheel();
-    });
-
-    // Handle responsive canvas size
-    function resizeCanvas() {
-      const container = document.querySelector('.wheel-container');
-      if (window.innerWidth <= 500) {
-        wheelCanvas.width = 300;
-        wheelCanvas.height = 300;
-      } else {
-        wheelCanvas.width = 400;
-        wheelCanvas.height = 400;
+      function resizeCanvas() {
+        if (window.innerWidth <= 500) {
+          wheelCanvas.width = 300;
+          wheelCanvas.height = 300;
+        } else {
+          wheelCanvas.width = 400;
+          wheelCanvas.height = 400;
+        }
+        drawWheel();
       }
-      drawWheel();
-    }
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-  </script>
-</body>
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    </script>
+  </body>
 </html>
